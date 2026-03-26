@@ -1,0 +1,532 @@
+{
+  "lang": "en",
+  "langLabel": "עברית",
+
+  "hero": {
+    "label": "Survey Analysis Report",
+    "title1": "Holiday Travel Patterns",
+    "title2": "in Northern Israel",
+    "desc": "Comprehensive analysis of {{count}} respondents from Haifa and the Northern region — their travel habits, booking behaviors, and preferences when planning holidays abroad."
+  },
+
+  "stats": {
+    "respondents": "Total Respondents",
+    "respondentsFiltered": "{{filtered}} / {{total}} Respondents",
+    "traveledAbroad": "Traveled Abroad",
+    "averageAge": "Average Age",
+    "female": "Female",
+    "married": "Married",
+    "preferHaifa": "Prefer Haifa Airport"
+  },
+
+  "filter": {
+    "filters": "Filters",
+    "all": "All",
+    "travelers": "Travelers",
+    "nonTravelers": "Non-travelers",
+    "male": "Male",
+    "female": "Female",
+    "clickToFilter": "Click any chart card to filter",
+    "showing": "Showing",
+    "of": "of",
+    "clearAll": "Clear All",
+    "filterBy": "Filter by",
+    "selectAll": "Select All",
+    "selected": "{{count}} of {{total}} selected",
+    "cancel": "Cancel",
+    "applyFilter": "Apply Filter",
+    "filtersActive_one": "{{count}} filter active",
+    "filtersActive_other": "{{count}} filters active",
+    "chipLabels": {
+      "ageGroups": "Age",
+      "genders": "Gender",
+      "income": "Income",
+      "education": "Education",
+      "maritalStatus": "Marital",
+      "religion": "Religion",
+      "cities": "City",
+      "companions": "Companions",
+      "frequency": "Frequency",
+      "travelMonth": "Month",
+      "duration": "Duration",
+      "destination": "Destination",
+      "flightBooking": "Flight Book",
+      "hotelBooking": "Hotel Book",
+      "dilemma": "Dilemma",
+      "decisionMaker": "Decision"
+    }
+  },
+
+  "footer": "Holiday Travel Survey — Northern Israel Region · Data from {{count}} respondents · March 2026",
+
+  "sections": {
+    "demographics": {
+      "num": "01",
+      "label": "Demographics",
+      "title": "Who Are the Respondents?",
+      "subtitle": "A representative sample from Haifa and surrounding cities in Northern Israel"
+    },
+    "travelHabits": {
+      "num": "02",
+      "label": "Travel Habits",
+      "title": "How Do Northern Israelis Travel?",
+      "subtitle": "Patterns among the {{count}} respondents who traveled abroad in the past year"
+    },
+    "bookingBehavior": {
+      "num": "03",
+      "label": "Booking Behavior",
+      "title": "How Do They Book?",
+      "subtitle": "Flight and accommodation booking methods, decision factors, and pain points"
+    },
+    "crossAnalysis": {
+      "num": "04",
+      "label": "Cross-Analysis",
+      "title": "Connections & Patterns",
+      "subtitle": "How demographics shape travel behavior and preferences"
+    },
+    "advancedAnalysis": {
+      "num": "05",
+      "label": "Advanced Analysis",
+      "title": "Business Intelligence Deep-Dive",
+      "subtitle": "Multi-dimensional charts revealing hidden patterns and the addressable market opportunity"
+    },
+    "keyFindings": {
+      "num": "06",
+      "label": "Key Findings",
+      "title": "The Story This Data Tells",
+      "subtitle": "Actionable insights from the survey"
+    },
+    "targetPersonas": {
+      "num": "07",
+      "label": "Target Personas",
+      "title": "Who Will Buy Haifa Flight+Hotel Bundles?",
+      "subtitle": "Five data-driven personas ranked by bundle propensity — composite of Haifa airport preference, one-stop interest, past package behavior, and price-as-driver"
+    }
+  },
+
+  "cards": {
+    "genderAge": "Gender & Age Distribution",
+    "topCities": "Top Residence Cities",
+    "income": "Family Income Level",
+    "education": "Education Level",
+    "occupation": "Occupation",
+    "marital": "Marital Status",
+    "religion": "Religion",
+    "frequency": "Travel Frequency (per year)",
+    "months": "Preferred Travel Months",
+    "destinations": "Top Destinations",
+    "duration": "Trip Duration",
+    "companions": "Travel Companions",
+    "airport": "Airport Preference",
+    "airportNote": "{{benGurionPct}}% depart from Ben Gurion, yet {{haifaPct}}% prefer Haifa Airport",
+    "flightBooking": "Flight Booking Method",
+    "hotelBooking": "Accommodation Booking",
+    "flightFactors": "What Matters Most in Flight Choice",
+    "ratingScale": "Scale: 1 (not at all) → 5 (very much)",
+    "dilemma": "Biggest Booking Dilemma",
+    "satisfaction": "Satisfaction Factors (avg rating)",
+    "satisfactionNote": "What contributed most to satisfaction with last trip",
+    "decisionMaker": "Who Makes the Final Decision?",
+    "bookingFactors": "Booking Factors Importance",
+    "travelByIncome": "Travel Rate by Income Level",
+    "travelByAge": "Travel Rate by Age Group",
+    "airportByRegion": "Airport Preference: Haifa Area vs Others",
+    "companionsByAge": "Travel Companions by Age",
+    "bookingByAge": "Booking Method by Age Group",
+    "oneStopByAge": "Interest in One-Stop Solution by Age",
+    "destByIncome": "Destinations: High vs Low Income",
+    "priceSensitivity": "Price Sensitivity Across Income"
+  },
+
+  "chartLabels": {
+    "departedFrom": "Departed From",
+    "wouldPrefer": "Would Prefer",
+    "preferBenGurion": "Prefer Ben Gurion",
+    "preferHaifa": "Prefer Haifa",
+    "haifaAreaResidents": "Haifa Area Residents",
+    "otherRegions": "Other Regions",
+    "couple": "Couple",
+    "family": "Family",
+    "friends": "Friends",
+    "airlineSite": "Airline Site",
+    "comparison": "Comparison",
+    "travelAgency": "Travel Agency",
+    "higherIncome": "Higher Income",
+    "lowerIncome": "Lower Income",
+    "price": "Price",
+    "flightTimes": "Flight Times",
+    "airline": "Airline",
+    "flightDuration": "Duration",
+    "airportLabel": "Airport",
+    "destination": "Destination",
+    "weather": "Weather",
+    "hotel": "Hotel",
+    "attractions": "Attractions",
+    "transport": "Transport",
+    "flightPrice": "Flight Price",
+    "timing": "Timing",
+    "hotelPrice": "Hotel Price",
+    "flexibility": "Flexibility",
+    "simplicity": "Simplicity",
+    "baggage": "Baggage",
+    "seating": "Seating"
+  },
+
+  "advanced": {
+    "heatmapTitle": "Flight Factor Importance by Age",
+    "funnelTitle": "Market Opportunity Funnel",
+    "funnelRespondents": "Total Respondents",
+    "funnelTravelers": "Traveled Abroad",
+    "funnelHaifaPref": "Prefer Haifa Airport",
+    "funnelOneStop": "Want One-Stop (4-5)",
+    "funnelAddressable": "Addressable Market",
+    "radarTitle": "Persona Comparison Radar",
+    "radarHaifaPref": "Haifa Pref %",
+    "radarOneStop": "One-Stop Interest",
+    "radarPrice": "Price Sensitivity",
+    "radarDigital": "Digital Booking %",
+    "radarPackage": "Package Rate %",
+    "persona1Short": "Family Planner",
+    "persona2Short": "Retired Couple",
+    "persona3Short": "Deal-Seeker",
+    "persona4Short": "Young Couple",
+    "persona5Short": "Arab Family",
+    "bubbleTitle": "One-Stop vs Haifa Preference by Persona",
+    "bubbleX": "Haifa Airport Preference %",
+    "bubbleY": "One-Stop Interest (4-5) %",
+    "flowTitle": "Income → Booking → Destination Flow",
+    "flowIncomeTitle": "Income",
+    "flowBookingTitle": "Booking",
+    "flowDestTitle": "Destination",
+    "flowHighIncome": "High Income",
+    "flowMidIncome": "Mid Income",
+    "flowLowIncome": "Low Income",
+    "flowEuropeShort": "Europe (short)",
+    "flowLongHaul": "Long-haul",
+    "flowOther": "Other",
+    "fragTitle": "Booking Platform Fragmentation by Age",
+    "frag1": "1 Platform",
+    "frag2": "2 Platforms",
+    "frag3": "3+ Platforms"
+  },
+
+  "tabs": {
+    "mainDashboard": "Main Dashboard",
+    "deepDive": "Deep Dive Analysis",
+    "nonTravelers": "Non-Traveler Profile"
+  },
+
+  "deepDive": {
+    "sectionNum": "✦",
+    "sectionLabel": "Deep Dive",
+    "sectionTitle": "Targeted Research Questions",
+    "sectionSubtitle": "Specific cross-analyses and drill-downs requested by stakeholders",
+
+    "regionTitle": "Young Adults (25-45): First Line vs Second Line",
+    "regionNote": "First line = Haifa & Krayot · Second line = Afula, Hadera & inland cities",
+    "firstLine": "Haifa & Krayot",
+    "secondLine": "Afula & Hadera",
+    "regionAirportTitle": "Airport Preference by Region (age 25-45)",
+    "regionBookingTitle": "Booking Method by Region (age 25-45)",
+
+    "peakTitle": "Peak Months: Where Do They Fly?",
+    "peakNote": "Top destinations during Jan-Feb and Sep-Oct peak seasons",
+    "janFeb": "Jan-Feb",
+    "sepOct": "Sep-Oct",
+
+    "destDiveTitle": "Destination Deep Dive: Greece, Cyprus & Bulgaria",
+    "destDiveNote": "Profile of travelers to each destination — demographics, booking & companions",
+    "greece": "Greece",
+    "cyprus": "Cyprus",
+    "bulgaria": "Bulgaria",
+    "destCompanions": "Companions",
+    "destBooking": "Booking Method",
+    "destAgeProfile": "Age Profile",
+    "destCount": "Travelers",
+
+    "agentGapTitle": "Travel Agent Gap: Flights vs Hotels",
+    "agentGapNote": "Who books flights through an agent vs who books hotels through an agent",
+    "flightViaAgent": "Flight via Agent",
+    "hotelViaAgent": "Hotel via Agent",
+    "bothViaAgent": "Both via Agent",
+    "neitherViaAgent": "Neither via Agent",
+    "agentByAge": "Agent Usage by Age Group",
+    "flightAgent": "Flight Agent",
+    "hotelAgent": "Hotel Agent",
+
+    "hotelDilemmaTitle": "Hotel Dilemma: Who Struggles Most?",
+    "hotelDilemmaNote": "Profile of respondents whose biggest dilemma is choosing the hotel",
+    "hotelDilemma": "Hotel = #1 Dilemma",
+    "otherDilemma": "Other Dilemma",
+    "dilemmaByAge": "Hotel Dilemma Rate by Age",
+    "dilemmaByIncome": "Hotel Dilemma Rate by Income",
+
+    "companionsSoloTitle": "Travel Companions by Age (incl. Solo)",
+    "companionsSoloNote": "Full companion breakdown including solo travelers",
+    "solo": "Solo",
+    "couple": "Couple",
+    "family": "Family",
+    "friends": "Friends",
+    "other": "Other",
+
+    "destAllIncomeTitle": "Destinations Across All Income Levels",
+    "destAllIncomeNote": "Top destinations broken down by all five income groups"
+  },
+
+  "nonTravelers": {
+    "sectionNum": "✦",
+    "sectionLabel": "Non-Traveler Profile",
+    "sectionTitle": "Who Didn't Travel Abroad Last Year?",
+    "sectionSubtitle": "A deep look at the 177 respondents who did not travel abroad — understanding who they are and why they may not be ideal customer profiles",
+
+    "overviewTitle": "Non-Traveler Overview",
+    "count": "Non-Travelers",
+    "pctOfTotal": "of Total Respondents",
+    "avgAge": "Average Age",
+    "female": "Female",
+    "belowAvgIncome": "Below-Avg Income",
+
+    "ageTitle": "Age Distribution",
+    "genderTitle": "Gender Split",
+    "incomeTitle": "Income Level",
+    "educationTitle": "Education Level",
+    "occupationTitle": "Occupation",
+    "maritalTitle": "Marital Status",
+    "religionTitle": "Religion",
+    "citiesTitle": "Top Residence Cities",
+
+    "freqTitle": "How Often They Travel (domestically)",
+    "companionsTitle": "Who They Travel With",
+    "airportTitle": "Airport Preference",
+    "bookingTitle": "Preferred Flight Booking Method",
+    "hotelBookingTitle": "Preferred Hotel Booking Method",
+    "dilemmaTitle": "Biggest Booking Dilemma",
+    "oneStopTitle": "Interest in One-Stop Solution",
+    "oneStopAvg": "Average Score",
+
+    "personasTitle": "Non-Traveler Personas",
+    "personasSubtitle": "Data-driven profiles of those who stayed home — the X-factor for identifying who is NOT your ideal customer",
+    "whyNotTravel": "Why they don't travel:",
+
+    "persona1Name": "The Budget-Constrained Young Adult",
+    "persona1Tag": "18-34, low income, students & entry-level employees, rarely travel",
+    "persona1Who": "The largest non-traveler group (n=72). Predominantly female (63%), split between singles (53%) and young married couples (35%). Nearly two-thirds earn below average income. 45% have only a high school education, 27% are students. 70% travel less than once a year. Their airport preference leans heavily toward Ben Gurion (75%), suggesting Haifa Airport isn't even on their radar.",
+    "persona1Why": "Price is the dominant barrier. With below-average income and early-career earnings, international travel is a budget stretch. Their low one-stop interest score (3.70) suggests they're not actively planning trips that bundles could simplify.",
+    "persona1Stats": ["Segment Size", "Below-Avg Income", "Travel < 1x/yr", "Students"],
+    "persona1Vals": ["72", "56%", "70%", "28%"],
+
+    "persona2Name": "The Settled Family Provider",
+    "persona2Tag": "35-54, married, family-oriented, average income, infrequent travel",
+    "persona2Who": "Married parents in their prime working years (n=48). Even gender split. 42% travel with family, 40% as couples. Income clusters around average (33%) and below (42%). Most are employed (69%) with moderate education (33% BA/BSc, 31% Post-HS). 54% travel less than once a year. Their hotel choice is the biggest dilemma (35%), and they show the highest one-stop interest (4.21) of any non-traveler group.",
+    "persona2Why": "Family obligations and moderate budgets keep them grounded. They have kids to plan around, school schedules to respect, and every trip is a significant household expense. Interestingly, their high one-stop score hints they would value convenience — but cost likely prevents action.",
+    "persona2Stats": ["Segment Size", "Avg Income or Below", "Hotel = #1 Dilemma", "One-Stop Score"],
+    "persona2Vals": ["48", "75%", "35%", "4.21"],
+
+    "persona3Name": "The Mid-Age Independent",
+    "persona3Tag": "35-54, single/divorced, below-average income, solo or friends travel",
+    "persona3Who": "Unmarried adults in their 30s-50s (n=27). Balanced gender split. Income skews low — 56% earn below average. They'd travel with partners (33%), friends (26%), or with family (22%). Booking dilemma is about comparing options (22%) and choosing hotels (19%). Their travel frequency is very low — 70% travel less than once a year.",
+    "persona3Why": "Without a dual-income household and with below-average earnings, international travel is a luxury they rarely afford. Their companion preferences (friends, solo) suggest flexible schedules but limited budgets.",
+    "persona3Stats": ["Segment Size", "Below-Avg Income", "Travel < 1x/yr", "Single/Divorced"],
+    "persona3Vals": ["27", "56%", "70%", "100%"],
+
+    "persona4Name": "The Senior Homebody",
+    "persona4Tag": "55+, mixed income, couples & solo, strong Haifa Airport preference",
+    "persona4Who": "The oldest non-traveler segment (n=30). Mostly Jewish (87%). 57% are married, but a notable 40% are single or divorced. Income is spread across the spectrum. They'd prefer to travel as couples (33%) or solo (20%). Half prefer Haifa Airport — the highest rate among all non-traveler personas. 53% travel less than once a year.",
+    "persona4Why": "Health considerations, comfort preferences, and established routines likely keep this group domestic. Their high Haifa Airport preference (50%) suggests that the Ben Gurion commute is itself a barrier, but even local airport access hasn't converted them to international travel.",
+    "persona4Stats": ["Segment Size", "Haifa Airport Pref", "Travel < 1x/yr", "Married"],
+    "persona4Vals": ["30", "50%", "53%", "57%"],
+
+    "compTitle": "Non-Travelers vs Travelers: Key Differences",
+    "compSubtitle": "Side-by-side comparison highlighting what sets non-travelers apart",
+    "travelers": "Travelers",
+    "nonTravelersLabel": "Non-Travelers",
+    "compIncomeTitle": "Income Distribution",
+    "compAgeTitle": "Age Distribution",
+    "compAirportTitle": "Airport Preference",
+    "compBookingTitle": "Flight Booking Method",
+    "compCompanionsTitle": "Travel Companions",
+    "compDilemmaTitle": "Biggest Dilemma"
+  },
+
+  "findings": [
+    {
+      "title": "The Haifa Airport Opportunity",
+      "text": "While 92% of travelers departed from Ben Gurion, 40% said they'd <strong>prefer</strong> Haifa Airport. Among Haifa-area residents, 57% prefer their local airport. There's a major latent demand for more routes from Haifa — especially to popular short-haul destinations like Greece, Cyprus, and Budapest."
+    },
+    {
+      "title": "Income Strongly Predicts Travel",
+      "text": "Travel rates climb steadily with income: from 63% (well below average) to 96% (well above average). Yet price sensitivity is nearly universal — even the highest earners rate price importance at 4.28/5. Everyone is hunting for deals."
+    },
+    {
+      "title": "Seniors Are the Most Active Travelers",
+      "text": "The 65+ age group has the highest travel rate (83%) and strongest preference for couples travel (60%). They rely more on travel agencies (29%) than younger groups — a segment underserved by digital booking platforms."
+    },
+    {
+      "title": "Digital Booking Dominates, But Fragmented",
+      "text": "52% book flights via airline websites, 25% via comparison sites. For hotels, 41% use comparison sites (Booking, etc). The booking journey is split across platforms — creating friction. 55% of travelers would welcome a one-stop booking solution (scores 4-5)."
+    },
+    {
+      "title": "Hotel Selection Is the #1 Pain Point",
+      "text": "27% say choosing a hotel is their biggest dilemma — more than choosing flights (18%) or even the destination (12%). Comparison sites and reviews matter most. There's an opportunity for better hotel recommendation tools."
+    },
+    {
+      "title": "Sept-Oct Is Peak Season",
+      "text": "September-October dominates (22% of trips), followed by January-February (21%) and July-August (19%). The March-April window is least popular — possibly due to Passover constraints. Marketing off-peak deals could shift behavior."
+    },
+    {
+      "title": "Family Structure Shapes Everything",
+      "text": "Married travelers (64% of sample) prefer 4-5 night trips and travel as couples or families. Singles favor longer trips (34% go 8+ nights) and are more open to group travel. Divorced travelers show patterns closer to singles."
+    },
+    {
+      "title": "Destination Mix Shifts With Income",
+      "text": "Higher-income travelers favor Dubai, Thailand, and Budapest — longer-haul and premium destinations. Lower-income travelers concentrate on Romania, Greece, Cyprus — shorter flights and lower cost of living. But both groups share love for Greece and Budapest."
+    }
+  ],
+
+  "findingsIcons": ["🛫", "💰", "👵", "📱", "🏨", "📅", "👨‍👩‍👧", "🌍"],
+
+  "personas": {
+    "bundleScore": "Bundle Score",
+    "whoTheyAre": "Who they are:",
+    "whyBuy": "Why they'll buy bundles:",
+    "unlockLever": "Unlock lever:",
+    "items": [
+      {
+        "name": "The Haifa Family Planner",
+        "tag": "Married, 35-54, mid-to-high income, Haifa area, travels with kids",
+        "statsLabels": ["Prefer Haifa Airport", "Want One-Stop", "Average Age", "Segment Size"],
+        "barsLabels": ["Haifa pref", "One-stop 4-5", "Booked pkg"],
+        "whoTheyAre": "Educated (74% hold academic degrees), employed, living in the Haifa metro. They fly 1-2x/year, mostly as <strong>families with kids</strong> (54%) or couples (33%). They take 4-7 night trips during school breaks — Jul-Aug and Sep-Oct peak. Their #1 dilemma is <strong>choosing the hotel</strong> (35%).",
+        "whyBuy": "Their top bundle trigger is <strong>price</strong>, followed by simplicity. Proximity to Haifa airport matters enormously (67% preference). A package that removes the hotel-selection headache and departs from their local airport is exactly what they need.",
+        "destinations": ["Greece", "Prague", "London", "Thailand"],
+        "unlockText": "Family-friendly 4-5 night packages from Haifa to short-haul European destinations, with hotel pre-vetted for families. Show total cost upfront — price clarity is critical."
+      },
+      {
+        "name": "The Retired Couple Explorer",
+        "tag": "55+, married, couples travel, mid income, agency-inclined",
+        "statsLabels": ["Prefer Haifa Airport", "Already Book Packages", "Use Travel Agencies", "Segment Size"],
+        "barsLabels": ["Haifa pref", "One-stop 4-5", "Booked pkg", "Agency use"],
+        "whoTheyAre": "Retirees and late-career professionals — the <strong>largest segment</strong> (n=118). 54% travel as <strong>couples only</strong>. They're the most experienced travelers (83% travel rate in 65+). Half live in Haifa area. 20% report no major booking dilemma — they know what they want.",
+        "whyBuy": "They have the <strong>highest package-booking rate</strong> (22%) and highest agency usage (27%) of any segment. They're already pre-disposed to letting someone else handle logistics. Avoiding the 90-min drive to Ben Gurion is a major convenience factor at this age.",
+        "destinations": ["Romania", "Athens", "Poland", "Cyprus", "Thailand"],
+        "unlockText": "Curated couples packages from Haifa with airport assistance, direct flights, and familiar hotel brands. Partner with travel agencies who already serve this segment — they trust human intermediaries."
+      },
+      {
+        "name": "The Independent Deal-Seeker",
+        "tag": "Single/divorced, 30-54, below-avg income, price-driven",
+        "statsLabels": ["Prefer Haifa Airport", "One-Stop Avg Score", "Hotel = #1 Dilemma", "Segment Size"],
+        "barsLabels": ["Haifa pref", "One-stop 4-5", "Booked pkg"],
+        "whoTheyAre": "Singles (66%) and divorced (34%) adults in their 30s-40s, balanced gender split. Travel with partners (28%), friends (25%), or <strong>solo</strong> (21%). Below-average income drives strong price sensitivity. They take longer trips — 33% go 8+ nights.",
+        "whyBuy": "They have the <strong>highest one-stop interest</strong> (61% score 4-5) among all personas. Hotel choice causes the most friction. But only 13% book packages today — a massive gap between desire and behavior. They won't bundle unless it's <strong>visibly cheaper</strong> than booking separately.",
+        "destinations": ["Italy", "Greece", "Romania", "Cyprus", "Prague"],
+        "unlockText": "Show \"you save X₪ vs booking separately\" prominently. Offer solo-friendly and friends-group package tiers. Flexible cancellation is key — 40% of Haifa-preferrers cite flexibility as a bundle motivator."
+      },
+      {
+        "name": "The Young Digital Couple",
+        "tag": "25-34, employed, comparison-site native, short getaways",
+        "statsLabels": ["Prefer Haifa Airport", "Want One-Stop", "Hotel = #1 Dilemma", "Largest Segment"],
+        "barsLabels": ["Haifa pref", "One-stop 4-5", "Comparison"],
+        "whoTheyAre": "The <strong>biggest pool</strong> (n=143). Digitally fluent — 57% book flights via airline sites, 33% via comparison platforms. 45% travel as couples, 24% with family, 12% with friends. Mostly 4-5 night getaways (60%). 58% married, 39% single.",
+        "whyBuy": "Hotel selection is their <strong>#1 pain point</strong> (38% — highest of any persona). They're comfortable with digital booking but frustrated by fragmentation. Haifa preference is lower (36%), but at 143 people even 36% yields ~52 potential customers — more than most segments in absolute terms.",
+        "destinations": ["Cyprus", "Greece", "Budapest", "Paris", "Thailand"],
+        "unlockText": "A slick digital bundle experience on comparison platforms. Must beat separate Booking+Skyscanner pricing visibly. Quick 4-5 night weekend packages to Cyprus and Greece from Haifa — mobile-first, frictionless UX."
+      },
+      {
+        "name": "The Arab Family Traveler",
+        "tag": "Arab community, 30-50, family-oriented, agency + package buyers",
+        "statsLabels": ["One-Stop Score (highest)", "Already Book Packages", "Use Travel Agencies", "Segment Size"],
+        "barsLabels": ["Haifa pref", "One-stop 4-5", "Booked pkg", "Agency use"],
+        "whoTheyAre": "Arab community members, avg age 41, 59% female, 65% married. <strong>44% travel as families with kids</strong> — the highest family-travel rate of any persona. Based in Haifa, Nazareth, Daliyat al-Karmel, Akko. Below-average income (52%). Fly 1-2x/year.",
+        "whyBuy": "This persona has the <strong>highest one-stop score (3.81)</strong> and the <strong>highest existing package rate (28%)</strong> of all five personas. They already think in bundles. Agency usage is also the highest (29%). The airport is the variable to shift, not the bundle concept.",
+        "destinations": ["Greece", "Athens", "Cyprus", "Romania", "Dubai"],
+        "unlockText": "Partner with Arabic-speaking travel agencies already trusted by this community. Family packages (2 adults + kids) to Greece/Cyprus/Dubai from Haifa. Arabic-language booking support and community-based marketing in Nazareth and Daliyat al-Karmel."
+      }
+    ]
+  },
+
+  "dataValues": {
+    "Ben Gurion (TLV)": "Ben Gurion (TLV)",
+    "Haifa": "Haifa",
+    "Don't mind": "Don't mind",
+    "Ramon": "Ramon",
+    "Airline Website": "Airline Website",
+    "Comparison Sites": "Comparison Sites",
+    "Travel Agency": "Travel Agency",
+    "Other": "Other",
+    "Hotel Website": "Hotel Website",
+    "Package Deal": "Package Deal",
+    "Airbnb": "Airbnb",
+    "Choosing Hotel": "Choosing Hotel",
+    "Choosing Flight": "Choosing Flight",
+    "Comparing Options": "Comparing Options",
+    "No Major Dilemma": "No Major Dilemma",
+    "Choosing Dest.": "Choosing Dest.",
+    "Payment": "Payment",
+    "Cancellation Terms": "Cancellation Terms",
+    "Together": "Together",
+    "Myself": "Myself",
+    "Spouse": "Spouse",
+    "Friends": "Friends",
+    "< Once/yr": "< Once/yr",
+    "Once/yr": "Once/yr",
+    "Twice/yr": "Twice/yr",
+    "3 times/yr": "3 times/yr",
+    "4+ times/yr": "4+ times/yr",
+    "Jan-Feb": "Jan-Feb",
+    "Mar-Apr": "Mar-Apr",
+    "May-Jun": "May-Jun",
+    "Jul-Aug": "Jul-Aug",
+    "Sep-Oct": "Sep-Oct",
+    "Nov-Dec": "Nov-Dec",
+    "2-3 nights": "2-3 nights",
+    "4-5 nights": "4-5 nights",
+    "6-7 nights": "6-7 nights",
+    "8+ nights": "8+ nights",
+    "Couple": "Couple",
+    "Family w/ kids": "Family w/ kids",
+    "Solo": "Solo",
+    "18-24": "18-24",
+    "25-34": "25-34",
+    "35-44": "35-44",
+    "45-54": "45-54",
+    "55-64": "55-64",
+    "65+": "65+",
+    "Well Below Average": "Well Below Average",
+    "Slightly Below Average": "Slightly Below Average",
+    "Average": "Average",
+    "Slightly Above Average": "Slightly Above Average",
+    "Well Above Average": "Well Above Average",
+    "BA/BSc": "BA/BSc",
+    "Post-HS": "Post-HS",
+    "Full HS": "Full HS",
+    "MA+": "MA+",
+    "Employee": "Employee",
+    "Manager": "Manager",
+    "Retired": "Retired",
+    "Student": "Student",
+    "Self-Employed": "Self-Employed",
+    "Married": "Married",
+    "Single": "Single",
+    "Divorced": "Divorced",
+    "Jewish": "Jewish",
+    "Arab": "Arab",
+    "Male": "Male",
+    "Female": "Female",
+    "Well Below": "Well Below",
+    "Sl. Below": "Sl. Below",
+    "Sl. Above": "Sl. Above",
+    "Well Above": "Well Above"
+  },
+
+  "chat": {
+    "title": "Ask about the data",
+    "placeholder": "Ask a question...",
+    "send": "Send",
+    "clear": "Clear",
+    "useFilters": "Use current filters",
+    "useAllData": "Use all data",
+    "emptyHint": "Ask a question about the survey data",
+    "error": "Sorry, I couldn't generate a chart. Try rephrasing.",
+    "loading": "Analyzing..."
+  }
+}

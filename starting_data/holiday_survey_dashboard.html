@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holiday Travel Survey — Northern Israel</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --sand: #F7F4EF;
+    --sand-dark: #EDE8DF;
+    --ink: #1a1a2e;
+    --ink-light: #4a4a5a;
+    --ink-muted: #8a8a9a;
+    --blue: #2563EB;
+    --blue-light: #DBEAFE;
+    --teal: #0D9488;
+    --teal-light: #CCFBF1;
+    --coral: #F97316;
+    --coral-light: #FFF7ED;
+    --rose: #E11D48;
+    --rose-light: #FFF1F2;
+    --violet: #7C3AED;
+    --violet-light: #F3E8FF;
+    --green: #16A34A;
+    --green-light: #F0FDF4;
+    --amber: #D97706;
+    --card-bg: #FFFFFF;
+    --card-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --card-shadow-lg: 0 4px 20px rgba(0,0,0,0.08);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--sand); color: var(--ink); line-height: 1.6; }
+  
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: white;
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(249,115,22,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  .hero p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.65);
+    max-width: 620px;
+    font-weight: 300;
+  }
+  
+  .stats-strip {
+    max-width: 1200px;
+    margin: -30px auto 0;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    position: relative;
+    z-index: 2;
+  }
+  .stat-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    box-shadow: var(--card-shadow-lg);
+    text-align: center;
+    transition: transform 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-2px); }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+  
+  .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+  
+  .section-header {
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--sand-dark);
+  }
+  .section-num {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .section-header p {
+    font-size: 14px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+  
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .grid-23 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 20px; }
+  
+  @media (max-width: 768px) {
+    .grid-2, .grid-3, .grid-23 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 32px; }
+    .stats-strip { grid-template-columns: repeat(3, 1fr); }
+  }
+  
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  
+  .chart-container { position: relative; width: 100%; }
+  .chart-container canvas { width: 100% !important; }
+  
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  .bar-label {
+    width: 120px;
+    text-align: right;
+    color: var(--ink-light);
+    flex-shrink: 0;
+    font-weight: 500;
+    font-size: 12px;
+  }
+  .bar-track {
+    flex: 1;
+    height: 26px;
+    background: var(--sand);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.8s ease;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+  }
+  .bar-val {
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+    white-space: nowrap;
+  }
+  
+  .donut-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; justify-content: center; }
+  .donut-legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-light); }
+  .donut-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  
+  .rating-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .rating-label { width: 100px; font-size: 12px; font-weight: 500; color: var(--ink-light); text-align: right; flex-shrink:0; }
+  .rating-track { flex:1; height:10px; background: var(--sand); border-radius: 5px; overflow: hidden; }
+  .rating-fill { height:100%; border-radius: 5px; }
+  .rating-score { width: 36px; font-size: 13px; font-weight: 700; text-align: right; }
+  
+  .pill-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill .cnt {
+    background: rgba(0,0,0,0.1);
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 10px;
+  }
+  
+  .insight-box {
+    background: linear-gradient(135deg, var(--blue-light) 0%, #EEF2FF 100%);
+    border-left: 4px solid var(--blue);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+  }
+  .insight-box h4 { font-size: 13px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+  .insight-box p { font-size: 13px; color: var(--ink-light); line-height: 1.5; }
+  
+  .insight-coral { background: linear-gradient(135deg, var(--coral-light) 0%, #FFF5EE 100%); border-left-color: var(--coral); }
+  .insight-coral h4 { color: var(--coral); }
+  .insight-teal { background: linear-gradient(135deg, var(--teal-light) 0%, #F0FDFA 100%); border-left-color: var(--teal); }
+  .insight-teal h4 { color: var(--teal); }
+  .insight-violet { background: linear-gradient(135deg, var(--violet-light) 0%, #FAF5FF 100%); border-left-color: var(--violet); }
+  .insight-violet h4 { color: var(--violet); }
+  .insight-rose { background: linear-gradient(135deg, var(--rose-light) 0%, #FFF5F7 100%); border-left-color: var(--rose); }
+  .insight-rose h4 { color: var(--rose); }
+  
+  .persona-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    margin-bottom: 16px;
+    transition: box-shadow 0.2s;
+  }
+  .persona-card:hover { box-shadow: var(--card-shadow-lg); }
+  .persona-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .persona-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-family: 'Playfair Display', serif;
+  }
+  .persona-info { flex: 1; min-width: 0; }
+  .persona-name { font-size: 16px; font-weight: 600; color: var(--ink); }
+  .persona-tag { font-size: 12px; color: var(--ink-muted); margin-top: 3px; }
+  .persona-score-wrap { text-align: right; flex-shrink: 0; }
+  .persona-score { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; line-height: 1; }
+  .persona-score-label { font-size: 10px; color: var(--ink-muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .persona-chevron { font-size: 12px; color: var(--ink-muted); transition: transform 0.25s; flex-shrink: 0; }
+  .persona-chevron.open { transform: rotate(90deg); }
+  .persona-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .persona-body.open { max-height: 1200px; }
+  .persona-body-inner { padding: 0 22px 22px; }
+  .persona-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 768px) { .persona-stats { grid-template-columns: repeat(2, 1fr); } }
+  .persona-stat {
+    background: var(--sand);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .persona-stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .persona-stat-lbl {
+    font-size: 10px;
+    color: var(--ink-muted);
+    margin-top: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .persona-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .persona-bar-lbl {
+    width: 100px;
+    font-size: 11px;
+    color: var(--ink-muted);
+    text-align: right;
+    flex-shrink: 0;
+    font-weight: 500;
+  }
+  .persona-bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--sand);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .persona-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.6s ease;
+  }
+  .persona-bar-val {
+    width: 38px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: right;
+    color: var(--ink-light);
+  }
+  .persona-detail {
+    font-size: 13px;
+    color: var(--ink-light);
+    line-height: 1.6;
+    margin-top: 14px;
+  }
+  .persona-detail strong { font-weight: 600; color: var(--ink); }
+  .persona-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .persona-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--sand-dark);
+    color: var(--ink-light);
+  }
+  .persona-unlock {
+    margin-top: 14px;
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  .persona-unlock strong { font-weight: 700; }
+  .persona-divider { height: 1px; background: var(--sand-dark); margin: 14px 0; }
+  
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--sand);
+    border-radius: 10px;
+    padding: 3px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+  }
+  .nav-tab {
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--ink-muted);
+    transition: all 0.2s;
+    white-space: nowrap;
+    border: none;
+    background: none;
+    font-family: inherit;
+  }
+  .nav-tab.active { background: var(--card-bg); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .nav-tab:hover:not(.active) { color: var(--ink-light); }
+  
+  .table-mini { width: 100%; font-size: 12px; }
+  .table-mini th { text-align: left; padding: 6px 8px; color: var(--ink-muted); font-weight: 600; border-bottom: 2px solid var(--sand-dark); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .table-mini td { padding: 8px; border-bottom: 1px solid var(--sand); }
+  .table-mini tr:last-child td { border-bottom: none; }
+  
+  .section-divider { height: 1px; background: var(--sand-dark); margin: 40px 0; }
+  
+  .findings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 768px) { .findings-grid { grid-template-columns: 1fr; } }
+  
+  .footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--ink-muted);
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">Survey Analysis Report</div>
+    <h1>Holiday Travel Patterns<br>in Northern Israel</h1>
+    <p>Comprehensive analysis of 695 respondents from Haifa and the Northern region — their travel habits, booking behaviors, and preferences when planning holidays abroad.</p>
+  </div>
+</div>
+
+<div class="stats-strip">
+  <div class="stat-card">
+    <div class="stat-num" style="color:var(--blue)">695</div>
+    <div class="stat-label">Total Respondents</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" style="color:var(--teal)">74.5%</div>
+    <div class="stat-label">Traveled Abroad</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" style="color:var(--coral)">42.2</div>
+    <div class="stat-label">Average Age</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" style="color:var(--violet)">51.9%</div>
+    <div class="stat-label">Female</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" style="color:var(--rose)">63.6%</div>
+    <div class="stat-label">Married</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" style="color:var(--green)">40%</div>
+    <div class="stat-label">Prefer Haifa Airport</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SECTION 1: Demographics -->
+  <div style="margin-top:30px">
+    <div class="section-header">
+      <div class="section-num">01 — Demographics</div>
+      <h2>Who Are the Respondents?</h2>
+      <p>A representative sample from Haifa and surrounding cities in Northern Israel</p>
+    </div>
+    
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--blue-light)">👤</span>Gender & Age Distribution</div>
+        <div class="chart-container" style="height:240px"><canvas id="ageChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--teal-light)">🏙️</span>Top Residence Cities</div>
+        <div id="citiesBars"></div>
+      </div>
+    </div>
+    
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--coral-light)">💰</span>Family Income Level</div>
+        <div class="chart-container" style="height:220px"><canvas id="incomeChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--violet-light)">🎓</span>Education Level</div>
+        <div class="chart-container" style="height:220px"><canvas id="eduChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--green-light)">💼</span>Occupation</div>
+        <div class="chart-container" style="height:220px"><canvas id="occChart"></canvas></div>
+      </div>
+    </div>
+    
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--rose-light)">💍</span>Marital Status</div>
+        <div class="chart-container" style="height:200px"><canvas id="maritalChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--blue-light)">✡️</span>Religion</div>
+        <div class="chart-container" style="height:200px"><canvas id="religionChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- SECTION 2: Travel Overview -->
+  <div>
+    <div class="section-header">
+      <div class="section-num">02 — Travel Habits</div>
+      <h2>How Do Northern Israelis Travel?</h2>
+      <p>Patterns among the 518 respondents who traveled abroad in the past year</p>
+    </div>
+    
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--blue-light)">✈️</span>Travel Frequency (per year)</div>
+        <div class="chart-container" style="height:250px"><canvas id="freqChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--coral-light)">📅</span>Preferred Travel Months</div>
+        <div class="chart-container" style="height:250px"><canvas id="monthsChart"></canvas></div>
+      </div>
+    </div>
+    
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--teal-light)">🌍</span>Top Destinations</div>
+        <div id="destBars"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--violet-light)">🌙</span>Trip Duration</div>
+        <div class="chart-container" style="height:220px"><canvas id="durationChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--rose-light)">👥</span>Travel Companions</div>
+        <div class="chart-container" style="height:220px"><canvas id="companionChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- SECTION 3: Booking & Preferences -->
+  <div>
+    <div class="section-header">
+      <div class="section-num">03 — Booking Behavior</div>
+      <h2>How Do They Book?</h2>
+      <p>Flight and accommodation booking methods, decision factors, and pain points</p>
+    </div>
+    
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--blue-light)">🛫</span>Airport Preference</div>
+        <div class="chart-container" style="height:240px"><canvas id="airportChart"></canvas></div>
+        <div style="font-size:11px; color:var(--ink-muted); margin-top:10px; text-align:center">
+          92% depart from Ben Gurion, yet 40% <em>prefer</em> Haifa Airport
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--teal-light)">🔍</span>Flight Booking Method</div>
+        <div class="chart-container" style="height:240px"><canvas id="flightBookChart"></canvas></div>
+      </div>
+    </div>
+    
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--coral-light)">🏨</span>Accommodation Booking</div>
+        <div class="chart-container" style="height:240px"><canvas id="hotelBookChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--violet-light)">⭐</span>What Matters Most in Flight Choice</div>
+        <div id="flightRatings" style="margin-top:8px"></div>
+        <div style="font-size:11px; color:var(--ink-muted); margin-top:12px">Scale: 1 (not at all) → 5 (very much)</div>
+      </div>
+    </div>
+    
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--green-light)">🤔</span>Biggest Booking Dilemma</div>
+        <div id="dilemmaBars"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--rose-light)">🎯</span>Satisfaction Factors (avg rating)</div>
+        <div id="satRatings" style="margin-top:8px"></div>
+        <div style="font-size:11px; color:var(--ink-muted); margin-top:12px">What contributed most to satisfaction with last trip</div>
+      </div>
+    </div>
+    
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--blue-light)">👨‍👩‍👧</span>Who Makes the Final Decision?</div>
+        <div class="chart-container" style="height:220px"><canvas id="decisionChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--teal-light)">📦</span>Booking Factors Importance</div>
+        <div id="bookingRatings" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- SECTION 4: Cross-Analysis -->
+  <div>
+    <div class="section-header">
+      <div class="section-num">04 — Cross-Analysis</div>
+      <h2>Connections & Patterns</h2>
+      <p>How demographics shape travel behavior and preferences</p>
+    </div>
+    
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--blue-light)">💰✈️</span>Travel Rate by Income Level</div>
+        <div class="chart-container" style="height:260px"><canvas id="travelIncomeChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--coral-light)">📊</span>Travel Rate by Age Group</div>
+        <div class="chart-container" style="height:260px"><canvas id="travelAgeChart"></canvas></div>
+      </div>
+    </div>
+    
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--teal-light)">🛬</span>Airport Preference: Haifa Area vs Others</div>
+        <div class="chart-container" style="height:260px"><canvas id="airportRegionChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--violet-light)">👥📊</span>Travel Companions by Age</div>
+        <div class="chart-container" style="height:260px"><canvas id="compAgeChart"></canvas></div>
+      </div>
+    </div>
+    
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--rose-light)">🔄</span>Booking Method by Age Group</div>
+        <div class="chart-container" style="height:260px"><canvas id="bookAgeChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--green-light)">🏪</span>Interest in One-Stop Solution by Age</div>
+        <div class="chart-container" style="height:260px"><canvas id="oneStopChart"></canvas></div>
+      </div>
+    </div>
+    
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--blue-light)">🗺️</span>Destinations: High vs Low Income</div>
+        <div class="chart-container" style="height:260px"><canvas id="destIncomeChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon" style="background:var(--coral-light)">💵</span>Price Sensitivity Across Income</div>
+        <div class="chart-container" style="height:260px"><canvas id="priceSensChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- SECTION 5: Key Findings -->
+  <div>
+    <div class="section-header">
+      <div class="section-num">05 — Key Findings</div>
+      <h2>The Story This Data Tells</h2>
+      <p>Actionable insights from the survey</p>
+    </div>
+    
+    <div class="findings-grid">
+      <div class="insight-box">
+        <h4>🛫 The Haifa Airport Opportunity</h4>
+        <p>While 92% of travelers departed from Ben Gurion, 40% said they'd <strong>prefer</strong> Haifa Airport. Among Haifa-area residents, 57% prefer their local airport. There's a major latent demand for more routes from Haifa — especially to popular short-haul destinations like Greece, Cyprus, and Budapest.</p>
+      </div>
+      <div class="insight-box insight-coral">
+        <h4>💰 Income Strongly Predicts Travel</h4>
+        <p>Travel rates climb steadily with income: from 63% (well below average) to 96% (well above average). Yet price sensitivity is nearly universal — even the highest earners rate price importance at 4.28/5. Everyone is hunting for deals.</p>
+      </div>
+      <div class="insight-box insight-teal">
+        <h4>👵 Seniors Are the Most Active Travelers</h4>
+        <p>The 65+ age group has the highest travel rate (83%) and strongest preference for couples travel (60%). They rely more on travel agencies (29%) than younger groups — a segment underserved by digital booking platforms.</p>
+      </div>
+      <div class="insight-box insight-violet">
+        <h4>📱 Digital Booking Dominates, But Fragmented</h4>
+        <p>52% book flights via airline websites, 25% via comparison sites. For hotels, 41% use comparison sites (Booking, etc). The booking journey is split across platforms — creating friction. 55% of travelers would welcome a one-stop booking solution (scores 4-5).</p>
+      </div>
+      <div class="insight-box insight-rose">
+        <h4>🏨 Hotel Selection Is the #1 Pain Point</h4>
+        <p>27% say choosing a hotel is their biggest dilemma — more than choosing flights (18%) or even the destination (12%). Comparison sites and reviews matter most. There's an opportunity for better hotel recommendation tools.</p>
+      </div>
+      <div class="insight-box">
+        <h4>📅 Sept-Oct Is Peak Season</h4>
+        <p>September-October dominates (22% of trips), followed by January-February (21%) and July-August (19%). The March-April window is least popular — possibly due to Passover constraints. Marketing off-peak deals could shift behavior.</p>
+      </div>
+      <div class="insight-box insight-coral">
+        <h4>👨‍👩‍👧 Family Structure Shapes Everything</h4>
+        <p>Married travelers (64% of sample) prefer 4-5 night trips and travel as couples or families. Singles favor longer trips (34% go 8+ nights) and are more open to group travel. Divorced travelers show patterns closer to singles.</p>
+      </div>
+      <div class="insight-box insight-teal">
+        <h4>🌍 Destination Mix Shifts With Income</h4>
+        <p>Higher-income travelers favor Dubai, Thailand, and Budapest — longer-haul and premium destinations. Lower-income travelers concentrate on Romania, Greece, Cyprus — shorter flights and lower cost of living. But both groups share love for Greece and Budapest.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- SECTION 6: Personas -->
+  <div>
+    <div class="section-header">
+      <div class="section-num">06 — Target Personas</div>
+      <h2>Who Will Buy Haifa Flight+Hotel Bundles?</h2>
+      <p>Five data-driven personas ranked by bundle propensity — composite of Haifa airport preference, one-stop interest, past package behavior, and price-as-driver</p>
+    </div>
+
+    <!-- Persona 1 -->
+    <div class="persona-card" onclick="togglePersona(this)">
+      <div class="persona-head">
+        <div class="persona-avatar" style="background:var(--blue-light);color:var(--blue)">1</div>
+        <div class="persona-info">
+          <div class="persona-name">The Haifa Family Planner</div>
+          <div class="persona-tag">Married, 35-54, mid-to-high income, Haifa area, travels with kids</div>
+        </div>
+        <div class="persona-score-wrap"><div class="persona-score" style="color:var(--green)">92</div><div class="persona-score-label">Bundle Score</div></div>
+        <span class="persona-chevron">▶</span>
+      </div>
+      <div class="persona-body">
+        <div class="persona-body-inner">
+          <div class="persona-stats">
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--blue)">67%</div><div class="persona-stat-lbl">Prefer Haifa Airport</div></div>
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--teal)">58%</div><div class="persona-stat-lbl">Want One-Stop</div></div>
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--coral)">44</div><div class="persona-stat-lbl">Average Age</div></div>
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--violet)">n=46</div><div class="persona-stat-lbl">Segment Size</div></div>
+          </div>
+          <div>
+            <div class="persona-bar-row"><span class="persona-bar-lbl">Haifa pref</span><div class="persona-bar-track"><div class="persona-bar-fill" style="width:67%;background:var(--blue)"></div></div><span class="persona-bar-val">67%</span></div>
+            <div class="persona-bar-row"><span class="persona-bar-lbl">One-stop 4-5</span><div class="persona-bar-track"><div class="persona-bar-fill" style="width:58%;background:var(--teal)"></div></div><span class="persona-bar-val">58%</span></div>
+            <div class="persona-bar-row"><span class="persona-bar-lbl">Booked pkg</span><div class="persona-bar-track"><div class="persona-bar-fill" style="width:17%;background:var(--coral)"></div></div><span class="persona-bar-val">17%</span></div>
+          </div>
+          <div class="persona-divider"></div>
+          <div class="persona-detail">
+            <strong>Who they are:</strong> Educated (74% hold academic degrees), employed, living in the Haifa metro. They fly 1-2x/year, mostly as <strong>families with kids</strong> (54%) or couples (33%). They take 4-7 night trips during school breaks — Jul-Aug and Sep-Oct peak. Their #1 dilemma is <strong>choosing the hotel</strong> (35%).
+            <br><br>
+            <strong>Why they'll buy bundles:</strong> Their top bundle trigger is <strong>price</strong>, followed by simplicity. Proximity to Haifa airport matters enormously (67% preference). A package that removes the hotel-selection headache and departs from their local airport is exactly what they need.
+          </div>
+          <div class="persona-pills">
+            <span class="persona-pill">Greece</span><span class="persona-pill">Prague</span><span class="persona-pill">London</span><span class="persona-pill">Thailand</span>
+          </div>
+          <div class="persona-unlock" style="background:var(--green-light);color:#166534">
+            <strong>Unlock lever:</strong> Family-friendly 4-5 night packages from Haifa to short-haul European destinations, with hotel pre-vetted for families. Show total cost upfront — price clarity is critical.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Persona 2 -->
+    <div class="persona-card" onclick="togglePersona(this)">
+      <div class="persona-head">
+        <div class="persona-avatar" style="background:var(--teal-light);color:var(--teal)">2</div>
+        <div class="persona-info">
+          <div class="persona-name">The Retired Couple Explorer</div>
+          <div class="persona-tag">55+, married, couples travel, mid income, agency-inclined</div>
+        </div>
+        <div class="persona-score-wrap"><div class="persona-score" style="color:var(--green)">85</div><div class="persona-score-label">Bundle Score</div></div>
+        <span class="persona-chevron">▶</span>
+      </div>
+      <div class="persona-body">
+        <div class="persona-body-inner">
+          <div class="persona-stats">
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--blue)">53%</div><div class="persona-stat-lbl">Prefer Haifa Airport</div></div>
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--teal)">22%</div><div class="persona-stat-lbl">Already Book Packages</div></div>
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--coral)">27%</div><div class="persona-stat-lbl">Use Travel Agencies</div></div>
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--violet)">n=118</div><div class="persona-stat-lbl">Segment Size</div></div>
+          </div>
+          <div>
+            <div class="persona-bar-row"><span class="persona-bar-lbl">Haifa pref</span><div class="persona-bar-track"><div class="persona-bar-fill" style="width:53%;background:var(--blue)"></div></div><span class="persona-bar-val">53%</span></div>
+            <div class="persona-bar-row"><span class="persona-bar-lbl">One-stop 4-5</span><div class="persona-bar-track"><div class="persona-bar-fill" style="width:49%;background:var(--teal)"></div></div><span class="persona-bar-val">49%</span></div>
+            <div class="persona-bar-row"><span class="persona-bar-lbl">Booked pkg</span><div class="persona-bar-track"><div class="persona-bar-fill" style="width:22%;background:var(--coral)"></div></div><span class="persona-bar-val">22%</span></div>
+            <div class="persona-bar-row"><span class="persona-bar-lbl">Agency use</span><div class="persona-bar-track"><div class="persona-bar-fill" style="width:27%;background:var(--violet)"></div></div><span class="persona-bar-val">27%</span></div>
+          </div>
+          <div class="persona-divider"></div>
+          <div class="persona-detail">
+            <strong>Who they are:</strong> Retirees and late-career professionals — the <strong>largest segment</strong> (n=118). 54% travel as <strong>couples only</strong>. They're the most experienced travelers (83% travel rate in 65+). Half live in Haifa area. 20% report no major booking dilemma — they know what they want.
+            <br><br>
+            <strong>Why they'll buy bundles:</strong> They have the <strong>highest package-booking rate</strong> (22%) and highest agency usage (27%) of any segment. They're already pre-disposed to letting someone else handle logistics. Avoiding the 90-min drive to Ben Gurion is a major convenience factor at this age.
+          </div>
+          <div class="persona-pills">
+            <span class="persona-pill">Romania</span><span class="persona-pill">Athens</span><span class="persona-pill">Poland</span><span class="persona-pill">Cyprus</span><span class="persona-pill">Thailand</span>
+          </div>
+          <div class="persona-unlock" style="background:var(--teal-light);color:#134E4A">
+            <strong>Unlock lever:</strong> Curated couples packages from Haifa with airport assistance, direct flights, and familiar hotel brands. Partner with travel agencies who already serve this segment — they trust human intermediaries.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Persona 3 -->
+    <div class="persona-card" onclick="togglePersona(this)">
+      <div class="persona-head">
+        <div class="persona-avatar" style="background:var(--coral-light);color:var(--coral)">3</div>
+        <div class="persona-info">
+          <div class="persona-name">The Independent Deal-Seeker</div>
+          <div class="persona-tag">Single/divorced, 30-54, below-avg income, price-driven</div>
+        </div>
+        <div class="persona-score-wrap"><div class="persona-score" style="color:var(--amber)">78</div><div class="persona-score-label">Bundle Score</div></div>
+        <span class="persona-chevron">▶</span>
+      </div>
+      <div class="persona-body">
+        <div class="persona-body-inner">
+          <div class="persona-stats">
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--blue)">47%</div><div class="persona-stat-lbl">Prefer Haifa Airport</div></div>
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--teal)">3.75</div><div class="persona-stat-lbl">One-Stop Avg Score</div></div>
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--coral)">30%</div><div class="persona-stat-lbl">Hotel = #1 Dilemma</div></div>
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--violet)">n=76</div><div class="persona-stat-lbl">Segment Size</div></div>
+          </div>
+          <div>
+            <div class="persona-bar-row"><span class="persona-bar-lbl">Haifa pref</span><div class="persona-bar-track"><div class="persona-bar-fill" style="width:47%;background:var(--blue)"></div></div><span class="persona-bar-val">47%</span></div>
+            <div class="persona-bar-row"><span class="persona-bar-lbl">One-stop 4-5</span><div class="persona-bar-track"><div class="persona-bar-fill" style="width:61%;background:var(--teal)"></div></div><span class="persona-bar-val">61%</span></div>
+            <div class="persona-bar-row"><span class="persona-bar-lbl">Booked pkg</span><div class="persona-bar-track"><div class="persona-bar-fill" style="width:13%;background:var(--coral)"></div></div><span class="persona-bar-val">13%</span></div>
+          </div>
+          <div class="persona-divider"></div>
+          <div class="persona-detail">
+            <strong>Who they are:</strong> Singles (66%) and divorced (34%) adults in their 30s-40s, balanced gender split. Travel with partners (28%), friends (25%), or <strong>solo</strong> (21%). Below-average income drives strong price sensitivity. They take longer trips — 33% go 8+ nights.
+            <br><br>
+            <strong>Why they'll buy bundles:</strong> They have the <strong>highest one-stop interest</strong> (61% score 4-5) among all personas. Hotel choice causes the most friction. But only 13% book packages today — a massive gap between desire and behavior. They won't bundle unless it's <strong>visibly cheaper</strong> than booking separately.
+          </div>
+          <div class="persona-pills">
+            <span class="persona-pill">Italy</span><span class="persona-pill">Greece</span><span class="persona-pill">Romania</span><span class="persona-pill">Cyprus</span><span class="persona-pill">Prague</span>
+          </div>
+          <div class="persona-unlock" style="background:var(--coral-light);color:#9A3412">
+            <strong>Unlock lever:</strong> Show "you save X₪ vs booking separately" prominently. Offer solo-friendly and friends-group package tiers. Flexible cancellation is key — 40% of Haifa-preferrers cite flexibility as a bundle motivator.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Persona 4 -->
+    <div class="persona-card" onclick="togglePersona(this)">
+      <div class="persona-head">
+        <div class="persona-avatar" style="background:var(--violet-light);color:var(--violet)">4</div>
+        <div class="persona-info">
+          <div class="persona-name">The Young Digital Couple</div>
+          <div class="persona-tag">25-34, employed, comparison-site native, short getaways</div>
+        </div>
+        <div class="persona-score-wrap"><div class="persona-score" style="color:var(--amber)">71</div><div class="persona-score-label">Bundle Score</div></div>
+        <span class="persona-chevron">▶</span>
+      </div>
+      <div class="persona-body">
+        <div class="persona-body-inner">
+          <div class="persona-stats">
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--blue)">36%</div><div class="persona-stat-lbl">Prefer Haifa Airport</div></div>
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--teal)">57%</div><div class="persona-stat-lbl">Want One-Stop</div></div>
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--coral)">38%</div><div class="persona-stat-lbl">Hotel = #1 Dilemma</div></div>
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--violet)">n=143</div><div class="persona-stat-lbl">Largest Segment</div></div>
+          </div>
+          <div>
+            <div class="persona-bar-row"><span class="persona-bar-lbl">Haifa pref</span><div class="persona-bar-track"><div class="persona-bar-fill" style="width:36%;background:var(--blue)"></div></div><span class="persona-bar-val">36%</span></div>
+            <div class="persona-bar-row"><span class="persona-bar-lbl">One-stop 4-5</span><div class="persona-bar-track"><div class="persona-bar-fill" style="width:57%;background:var(--teal)"></div></div><span class="persona-bar-val">57%</span></div>
+            <div class="persona-bar-row"><span class="persona-bar-lbl">Comparison</span><div class="persona-bar-track"><div class="persona-bar-fill" style="width:33%;background:var(--violet)"></div></div><span class="persona-bar-val">33%</span></div>
+          </div>
+          <div class="persona-divider"></div>
+          <div class="persona-detail">
+            <strong>Who they are:</strong> The <strong>biggest pool</strong> (n=143). Digitally fluent — 57% book flights via airline sites, 33% via comparison platforms. 45% travel as couples, 24% with family, 12% with friends. Mostly 4-5 night getaways (60%). 58% married, 39% single.
+            <br><br>
+            <strong>Why they'll buy bundles:</strong> Hotel selection is their <strong>#1 pain point</strong> (38% — highest of any persona). They're comfortable with digital booking but frustrated by fragmentation. Haifa preference is lower (36%), but at 143 people even 36% yields ~52 potential customers — more than most segments in absolute terms.
+          </div>
+          <div class="persona-pills">
+            <span class="persona-pill">Cyprus</span><span class="persona-pill">Greece</span><span class="persona-pill">Budapest</span><span class="persona-pill">Paris</span><span class="persona-pill">Thailand</span>
+          </div>
+          <div class="persona-unlock" style="background:var(--violet-light);color:#5B21B6">
+            <strong>Unlock lever:</strong> A slick digital bundle experience on comparison platforms. Must beat separate Booking+Skyscanner pricing visibly. Quick 4-5 night weekend packages to Cyprus and Greece from Haifa — mobile-first, frictionless UX.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Persona 5 -->
+    <div class="persona-card" onclick="togglePersona(this)">
+      <div class="persona-head">
+        <div class="persona-avatar" style="background:var(--rose-light);color:var(--rose)">5</div>
+        <div class="persona-info">
+          <div class="persona-name">The Arab Family Traveler</div>
+          <div class="persona-tag">Arab community, 30-50, family-oriented, agency + package buyers</div>
+        </div>
+        <div class="persona-score-wrap"><div class="persona-score" style="color:var(--amber)">74</div><div class="persona-score-label">Bundle Score</div></div>
+        <span class="persona-chevron">▶</span>
+      </div>
+      <div class="persona-body">
+        <div class="persona-body-inner">
+          <div class="persona-stats">
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--blue)">3.81</div><div class="persona-stat-lbl">One-Stop Score (highest)</div></div>
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--teal)">28%</div><div class="persona-stat-lbl">Already Book Packages</div></div>
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--coral)">29%</div><div class="persona-stat-lbl">Use Travel Agencies</div></div>
+            <div class="persona-stat"><div class="persona-stat-val" style="color:var(--violet)">n=68</div><div class="persona-stat-lbl">Segment Size</div></div>
+          </div>
+          <div>
+            <div class="persona-bar-row"><span class="persona-bar-lbl">Haifa pref</span><div class="persona-bar-track"><div class="persona-bar-fill" style="width:26%;background:var(--blue)"></div></div><span class="persona-bar-val">26%</span></div>
+            <div class="persona-bar-row"><span class="persona-bar-lbl">One-stop 4-5</span><div class="persona-bar-track"><div class="persona-bar-fill" style="width:62%;background:var(--teal)"></div></div><span class="persona-bar-val">62%</span></div>
+            <div class="persona-bar-row"><span class="persona-bar-lbl">Booked pkg</span><div class="persona-bar-track"><div class="persona-bar-fill" style="width:28%;background:var(--coral)"></div></div><span class="persona-bar-val">28%</span></div>
+            <div class="persona-bar-row"><span class="persona-bar-lbl">Agency use</span><div class="persona-bar-track"><div class="persona-bar-fill" style="width:29%;background:var(--violet)"></div></div><span class="persona-bar-val">29%</span></div>
+          </div>
+          <div class="persona-divider"></div>
+          <div class="persona-detail">
+            <strong>Who they are:</strong> Arab community members, avg age 41, 59% female, 65% married. <strong>44% travel as families with kids</strong> — the highest family-travel rate of any persona. Based in Haifa, Nazareth, Daliyat al-Karmel, Akko. Below-average income (52%). Fly 1-2x/year.
+            <br><br>
+            <strong>Why they'll buy bundles:</strong> This persona has the <strong>highest one-stop score (3.81)</strong> and the <strong>highest existing package rate (28%)</strong> of all five personas. They already think in bundles. Agency usage is also the highest (29%). The airport is the variable to shift, not the bundle concept.
+          </div>
+          <div class="persona-pills">
+            <span class="persona-pill">Greece</span><span class="persona-pill">Athens</span><span class="persona-pill">Cyprus</span><span class="persona-pill">Romania</span><span class="persona-pill">Dubai</span>
+          </div>
+          <div class="persona-unlock" style="background:var(--rose-light);color:#9F1239">
+            <strong>Unlock lever:</strong> Partner with Arabic-speaking travel agencies already trusted by this community. Family packages (2 adults + kids) to Greece/Cyprus/Dubai from Haifa. Arabic-language booking support and community-based marketing in Nazareth and Daliyat al-Karmel.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  Holiday Travel Survey — Northern Israel Region · Data from 695 respondents · March 2026
+</div>
+
+<script>
+const COLORS = {
+  blue: '#2563EB', teal: '#0D9488', coral: '#F97316', rose: '#E11D48',
+  violet: '#7C3AED', green: '#16A34A', amber: '#D97706', slate: '#64748B',
+  sky: '#0EA5E9', pink: '#EC4899', lime: '#84CC16', indigo: '#6366F1'
+};
+const PALETTE = [COLORS.blue, COLORS.teal, COLORS.coral, COLORS.violet, COLORS.rose, COLORS.green, COLORS.amber, COLORS.sky, COLORS.pink, COLORS.slate];
+
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#4a4a5a';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.pointStyle = 'circle';
+Chart.defaults.plugins.legend.labels.padding = 14;
+
+// =================== AGE CHART ===================
+new Chart(document.getElementById('ageChart'), {
+  type: 'bar',
+  data: {
+    labels: ['18-24','25-34','35-44','45-54','55-64','65+'],
+    datasets: [{
+      label: 'Count',
+      data: [60, 195, 173, 119, 77, 71],
+      backgroundColor: [COLORS.sky, COLORS.blue, COLORS.teal, COLORS.violet, COLORS.coral, COLORS.rose],
+      borderRadius: 8,
+      barPercentage: 0.7,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: '#f0ece5' }, ticks: { font: { size: 11 } } },
+      x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+    }
+  }
+});
+
+// =================== CITIES BARS ===================
+const cities = {"חיפה":133,"קרית מוצקין":36,"חדרה":36,"עפולה":30,"נהריה":29,"עכו":27,"קרית אתא":24,"קרית ביאליק":24,"כרמיאל":21,"נוף הגליל":21};
+const maxCity = 133;
+let citiesHtml = '';
+Object.entries(cities).forEach(([city, cnt]) => {
+  const pct = (cnt / maxCity * 100);
+  citiesHtml += `<div class="bar-row"><span class="bar-label">${city}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${COLORS.teal}"><span class="bar-val">${cnt}</span></div></div></div>`;
+});
+document.getElementById('citiesBars').innerHTML = citiesHtml;
+
+// =================== INCOME CHART ===================
+new Chart(document.getElementById('incomeChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Well Below','Slightly Below','Average','Slightly Above','Well Above'],
+    datasets: [{
+      data: [149, 116, 202, 129, 48],
+      backgroundColor: '#2563EB22',
+      borderColor: COLORS.blue,
+      borderWidth: 2,
+      borderRadius: 6,
+      barPercentage: 0.65,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { beginAtZero: true, grid: { color: '#f0ece5' }, ticks: { font: { size: 10 } } },
+      y: { grid: { display: false }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// =================== EDUCATION CHART ===================
+new Chart(document.getElementById('eduChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['BA/BSc','Post-HS','Full HS','MA+','Other'],
+    datasets: [{
+      data: [256, 152, 136, 122, 26],
+      backgroundColor: [COLORS.blue, COLORS.teal, COLORS.coral, COLORS.violet, COLORS.slate],
+      borderWidth: 0,
+      spacing: 2,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '60%',
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 10 }, padding: 8 } } }
+  }
+});
+
+// =================== OCCUPATION CHART ===================
+new Chart(document.getElementById('occChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Employee','Manager','Retired','Student','Self-Emp','Other'],
+    datasets: [{
+      data: [379, 92, 56, 56, 49, 58],
+      backgroundColor: [COLORS.teal, COLORS.blue, COLORS.coral, COLORS.violet, COLORS.green, COLORS.slate],
+      borderWidth: 0,
+      spacing: 2,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '60%',
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 10 }, padding: 8 } } }
+  }
+});
+
+// =================== MARITAL CHART ===================
+new Chart(document.getElementById('maritalChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Married (נשוי)','Single (רווק)','Divorced (גרוש)','Other'],
+    datasets: [{
+      data: [442, 191, 51, 10],
+      backgroundColor: [COLORS.blue, COLORS.teal, COLORS.coral, COLORS.slate],
+      borderWidth: 0, spacing: 3,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '55%',
+    plugins: { legend: { position: 'right', labels: { font: { size: 11 }, padding: 10 } } }
+  }
+});
+
+// =================== RELIGION CHART ===================
+new Chart(document.getElementById('religionChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Jewish (יהודים)','Arab (ערבים)'],
+    datasets: [{
+      data: [565, 99],
+      backgroundColor: [COLORS.blue, COLORS.teal],
+      borderWidth: 0, spacing: 3,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '55%',
+    plugins: { legend: { position: 'right', labels: { font: { size: 11 }, padding: 10 } } }
+  }
+});
+
+// =================== FREQUENCY CHART ===================
+new Chart(document.getElementById('freqChart'), {
+  type: 'bar',
+  data: {
+    labels: ['< Once/yr','Once/yr','Twice/yr','3 times/yr','4+ times/yr'],
+    datasets: [{
+      data: [58, 209, 171, 59, 21],
+      backgroundColor: [COLORS.slate, COLORS.blue, COLORS.teal, COLORS.coral, COLORS.rose],
+      borderRadius: 8,
+      barPercentage: 0.65,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: '#f0ece5' } },
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// =================== MONTHS CHART ===================
+new Chart(document.getElementById('monthsChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Jan-Feb','Mar-Apr','May-Jun','Jul-Aug','Sep-Oct','Nov-Dec'],
+    datasets: [{
+      data: [107, 54, 67, 96, 116, 78],
+      backgroundColor: COLORS.coral + '88',
+      borderColor: COLORS.coral,
+      borderWidth: 2,
+      borderRadius: 6,
+      barPercentage: 0.6,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: '#f0ece5' } },
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// =================== DESTINATIONS BARS ===================
+const dests = {"Greece":25,"Budapest":30,"Cyprus":30,"Romania":20,"Thailand":19,"Prague":18,"Athens":16,"Italy":16,"Dubai":14,"Rome":11,"Paris":10};
+const maxDest = 30;
+let destHtml = '';
+const destColors = [COLORS.blue, COLORS.teal, COLORS.coral, COLORS.violet, COLORS.rose, COLORS.green, COLORS.amber, COLORS.sky, COLORS.pink, COLORS.slate, COLORS.indigo];
+let di = 0;
+Object.entries(dests).forEach(([dest, cnt]) => {
+  const pct = cnt / maxDest * 100;
+  destHtml += `<div class="bar-row"><span class="bar-label" style="width:80px">${dest}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${destColors[di % destColors.length]}"><span class="bar-val">${cnt}</span></div></div></div>`;
+  di++;
+});
+document.getElementById('destBars').innerHTML = destHtml;
+
+// =================== DURATION CHART ===================
+new Chart(document.getElementById('durationChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['2-3 nights','4-5 nights','6-7 nights','8+ nights'],
+    datasets: [{
+      data: [49, 201, 121, 147],
+      backgroundColor: [COLORS.slate, COLORS.blue, COLORS.teal, COLORS.coral],
+      borderWidth: 0, spacing: 2,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '55%',
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 10 }, padding: 8 } } }
+  }
+});
+
+// =================== COMPANION CHART ===================
+new Chart(document.getElementById('companionChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Couple','Family w/ kids','Friends','Other','Solo'],
+    datasets: [{
+      data: [213, 157, 71, 43, 34],
+      backgroundColor: [COLORS.rose, COLORS.blue, COLORS.teal, COLORS.slate, COLORS.violet],
+      borderWidth: 0, spacing: 2,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '55%',
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 10 }, padding: 8 } } }
+  }
+});
+
+// =================== AIRPORT CHART ===================
+new Chart(document.getElementById('airportChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Ben Gurion (TLV)','Haifa','Don\'t mind','Ramon'],
+    datasets: [
+      { label: 'Departed From', data: [479, 39, 0, 1], backgroundColor: COLORS.blue, borderRadius: 6, barPercentage: 0.5 },
+      { label: 'Would Prefer', data: [322, 234, 28, 1], backgroundColor: COLORS.teal, borderRadius: 6, barPercentage: 0.5 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 11 } } } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: '#f0ece5' } },
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// =================== FLIGHT BOOKING CHART ===================
+new Chart(document.getElementById('flightBookChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Airline Website','Comparison Sites','Travel Agency','Other'],
+    datasets: [{
+      data: [268, 129, 97, 24],
+      backgroundColor: [COLORS.blue, COLORS.teal, COLORS.coral, COLORS.slate],
+      borderWidth: 0, spacing: 3,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '55%',
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 10 }, padding: 8 } } }
+  }
+});
+
+// =================== HOTEL BOOKING CHART ===================
+new Chart(document.getElementById('hotelBookChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Comparison (Booking etc)','Hotel Website','Package Deal','Travel Agency','Airbnb','Other'],
+    datasets: [{
+      data: [212, 106, 87, 44, 36, 33],
+      backgroundColor: [COLORS.blue, COLORS.teal, COLORS.coral, COLORS.violet, COLORS.green, COLORS.slate],
+      borderWidth: 0, spacing: 2,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '55%',
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 9 }, padding: 6 } } }
+  }
+});
+
+// =================== RATING BARS HELPER ===================
+function renderRatings(containerId, data, color) {
+  let html = '';
+  const sorted = Object.entries(data).sort((a, b) => b[1] - a[1]);
+  sorted.forEach(([label, score]) => {
+    const pct = (score / 5) * 100;
+    html += `<div class="rating-bar">
+      <span class="rating-label">${label}</span>
+      <div class="rating-track"><div class="rating-fill" style="width:${pct}%;background:${color}"></div></div>
+      <span class="rating-score" style="color:${color}">${score}</span>
+    </div>`;
+  });
+  document.getElementById(containerId).innerHTML = html;
+}
+
+renderRatings('flightRatings', {"Price":4.37,"Flight Times":3.89,"Airline":3.49,"Duration":3.39,"Airport":3.29}, COLORS.violet);
+renderRatings('satRatings', {"Destination":4.30,"Weather":3.97,"Hotel":3.92,"Attractions":3.86,"Transport":3.48}, COLORS.teal);
+renderRatings('bookingRatings', {"Flight Price":4.27,"Timing":4.12,"Hotel Price":4.11,"Flexibility":3.78,"Simplicity":3.64,"Baggage":3.49,"Seating":3.00}, COLORS.blue);
+
+// =================== DILEMMA BARS ===================
+const dilemmas = {"Choosing Hotel":142,"Choosing Flight":92,"Comparing Options":80,"No Major Dilemma":73,"Choosing Dest.":60,"Payment":40,"Cancellation Terms":31};
+const maxDil = 142;
+let dilHtml = '';
+Object.entries(dilemmas).forEach(([label, cnt]) => {
+  const pct = cnt / maxDil * 100;
+  dilHtml += `<div class="bar-row"><span class="bar-label" style="width:110px;font-size:11px">${label}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${COLORS.green}"><span class="bar-val">${cnt}</span></div></div></div>`;
+});
+document.getElementById('dilemmaBars').innerHTML = dilHtml;
+
+// =================== DECISION MAKER ===================
+new Chart(document.getElementById('decisionChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Together','Myself','Spouse','Friends','Other'],
+    datasets: [{
+      data: [235, 177, 54, 27, 25],
+      backgroundColor: [COLORS.blue, COLORS.teal, COLORS.rose, COLORS.violet, COLORS.slate],
+      borderRadius: 8,
+      barPercentage: 0.6,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: '#f0ece5' } },
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// =================== TRAVEL BY INCOME ===================
+new Chart(document.getElementById('travelIncomeChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Well Below Avg','Slightly Below','Average','Slightly Above','Well Above Avg'],
+    datasets: [{
+      label: 'Travel Rate %',
+      data: [63.1, 69.0, 76.7, 84.5, 95.8],
+      backgroundColor: [COLORS.slate, '#6B7FA0', COLORS.blue + 'AA', COLORS.blue, COLORS.blue],
+      borderRadius: 8,
+      barPercentage: 0.6,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ctx.parsed.y + '%' } }
+    },
+    scales: {
+      y: { beginAtZero: true, max: 100, grid: { color: '#f0ece5' }, ticks: { callback: v => v + '%' } },
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// =================== TRAVEL BY AGE ===================
+new Chart(document.getElementById('travelAgeChart'), {
+  type: 'line',
+  data: {
+    labels: ['18-24','25-34','35-44','45-54','55-64','65+'],
+    datasets: [{
+      label: 'Travel Rate %',
+      data: [66.7, 73.3, 69.9, 80.7, 76.6, 83.1],
+      borderColor: COLORS.coral,
+      backgroundColor: COLORS.coral + '22',
+      fill: true,
+      tension: 0.4,
+      pointRadius: 5,
+      pointBackgroundColor: COLORS.coral,
+      borderWidth: 3,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { min: 50, max: 100, grid: { color: '#f0ece5' }, ticks: { callback: v => v + '%' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// =================== AIRPORT BY REGION ===================
+new Chart(document.getElementById('airportRegionChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Haifa Area Residents','Other Regions'],
+    datasets: [
+      { label: 'Prefer Ben Gurion', data: [96, 226], backgroundColor: COLORS.blue, borderRadius: 6, barPercentage: 0.5 },
+      { label: 'Prefer Haifa', data: [125, 109], backgroundColor: COLORS.teal, borderRadius: 6, barPercentage: 0.5 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 11 } } } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: '#f0ece5' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// =================== COMPANIONS BY AGE ===================
+new Chart(document.getElementById('compAgeChart'), {
+  type: 'bar',
+  data: {
+    labels: ['18-24','25-34','35-44','45-54','55-64','65+'],
+    datasets: [
+      { label: 'Couple', data: [11,65,38,35,29,35], backgroundColor: COLORS.rose, borderRadius: 4, barPercentage: 0.7 },
+      { label: 'Family', data: [13,35,43,43,11,12], backgroundColor: COLORS.blue, borderRadius: 4, barPercentage: 0.7 },
+      { label: 'Friends', data: [9,17,19,10,12,0], backgroundColor: COLORS.teal, borderRadius: 4, barPercentage: 0.7 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 10 } } } },
+    scales: {
+      y: { beginAtZero: true, stacked: true, grid: { color: '#f0ece5' } },
+      x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } }
+    }
+  }
+});
+
+// =================== BOOKING BY AGE ===================
+new Chart(document.getElementById('bookAgeChart'), {
+  type: 'bar',
+  data: {
+    labels: ['25-34','35-44','45-54','55-64','65+'],
+    datasets: [
+      { label: 'Airline Site', data: [82,64,49,25,29], backgroundColor: COLORS.blue, borderRadius: 4, barPercentage: 0.7 },
+      { label: 'Comparison', data: [38,32,23,15,10], backgroundColor: COLORS.teal, borderRadius: 4, barPercentage: 0.7 },
+      { label: 'Travel Agency', data: [15,22,21,15,16], backgroundColor: COLORS.coral, borderRadius: 4, barPercentage: 0.7 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 10 } } } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: '#f0ece5' } },
+      x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+    }
+  }
+});
+
+// =================== ONE-STOP BY AGE ===================
+new Chart(document.getElementById('oneStopChart'), {
+  type: 'bar',
+  data: {
+    labels: ['18-24','25-34','35-44','45-54','55-64','65+'],
+    datasets: [{
+      label: 'Avg Score (1-5)',
+      data: [3.38, 3.69, 3.49, 3.82, 3.42, 3.58],
+      backgroundColor: [COLORS.violet+'88', COLORS.violet+'AA', COLORS.violet+'88', COLORS.violet, COLORS.violet+'88', COLORS.violet+'99'],
+      borderRadius: 8,
+      barPercentage: 0.6,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { min: 1, max: 5, grid: { color: '#f0ece5' }, ticks: { stepSize: 1 } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// =================== DEST BY INCOME ===================
+new Chart(document.getElementById('destIncomeChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Budapest','Greece','Cyprus','Prague','Thailand','Dubai','Rome','Italy'],
+    datasets: [
+      { label: 'Higher Income', data: [11,9,9,7,7,7,0,0], backgroundColor: COLORS.blue, borderRadius: 4, barPercentage: 0.55 },
+      { label: 'Lower Income', data: [8,9,8,6,0,0,6,6], backgroundColor: COLORS.coral, borderRadius: 4, barPercentage: 0.55 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 10 } } } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: '#f0ece5' } },
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// =================== PRICE SENSITIVITY ===================
+new Chart(document.getElementById('priceSensChart'), {
+  type: 'line',
+  data: {
+    labels: ['Well Below','Slightly Below','Average','Slightly Above','Well Above'],
+    datasets: [{
+      label: 'Price Importance (1-5)',
+      data: [4.38, 4.29, 4.37, 4.47, 4.28],
+      borderColor: COLORS.green,
+      backgroundColor: COLORS.green + '22',
+      fill: true,
+      tension: 0.4,
+      pointRadius: 6,
+      pointBackgroundColor: COLORS.green,
+      borderWidth: 3,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: ctx => 'Importance: ' + ctx.parsed.y + '/5' } }
+    },
+    scales: {
+      y: { min: 3.5, max: 5, grid: { color: '#f0ece5' } },
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// =================== PERSONA TOGGLE ===================
+function togglePersona(card) {
+  const body = card.querySelector('.persona-body');
+  const chev = card.querySelector('.persona-chevron');
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.persona-body.open').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.persona-chevron.open').forEach(c => c.classList.remove('open'));
+  if (!isOpen) {
+    body.classList.add('open');
+    chev.classList.add('open');
+  }
+}
+</script>
+</body>
+</html>
