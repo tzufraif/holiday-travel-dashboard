@@ -12,7 +12,6 @@ import { BookingBehavior } from './components/sections/BookingBehavior';
 import { CrossAnalysis } from './components/sections/CrossAnalysis';
 import { AdvancedAnalysis } from './components/sections/AdvancedAnalysis';
 import { KeyFindings } from './components/sections/KeyFindings';
-import { TargetPersonas } from './components/sections/TargetPersonas';
 import { DeepDive } from './components/sections/DeepDive';
 import { NonTravelerProfile } from './components/sections/NonTravelerProfile';
 import { ChatDrawer } from './components/chat/ChatDrawer';
@@ -43,8 +42,6 @@ export default function App() {
             <AdvancedAnalysis data={filteredData} />
             <div className="section-divider" />
             <KeyFindings />
-            <div className="section-divider" />
-            <TargetPersonas />
           </>
         )}
         {activeTab === 'deepDive' && (
